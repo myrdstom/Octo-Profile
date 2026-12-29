@@ -48,6 +48,8 @@
     "no-use-before-define": [0],
     "no-plusplus": "off",
     "react/display-name": 0,
+    "react/function-component-definition": "off",
+    "default-param-last": "off",
     "react/prop-types": 0,
     "@typescript-eslint/explicit-function-return-type": 0,
     "@typescript-eslint/explicit-member-accessibility": 0,

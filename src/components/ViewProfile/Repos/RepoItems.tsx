@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import Octicon, { Repo, RepoForked } from '@primer/octicons-react';
+import { RepoIcon, RepoForkedIcon } from '@primer/octicons-react';
 import langColors from '../../../helpers/langColors';
 import { RepoData } from '../../../helpers/globalInterfaces';
 import './repoItems.css';
@@ -16,7 +16,7 @@ const RepoItems: FC<RepoItemsProps> = ({ repositories }) => (
                 <a key={repo.id} href={repo.html_url} className="repo-card surface-card">
                     <h3 className="repo-card__name">
                         <span className="repo-card__icon">
-                            <Octicon icon={Repo} />
+                            <RepoIcon />
                         </span>
                         <span>{repo.name}</span>
                     </h3>
@@ -33,7 +33,7 @@ const RepoItems: FC<RepoItemsProps> = ({ repositories }) => (
                             <span>{repo.stargazers_count}</span>
                         </span>
                         <span title="Forks">
-                            <Octicon icon={RepoForked} />
+                            <RepoForkedIcon />
                             <span>{repo.forks}</span>
                         </span>
                         <span className="repo-card__size">{repo.size} KB</span>
