@@ -45,7 +45,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@testing-library/dom": "^8.20.1",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^12.1.5",
     "@testing-library/user-event": "^14.6.15",
     "@types/history": "^4.7.11",
