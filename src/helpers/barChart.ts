@@ -1,53 +1,45 @@
+import { chartFrame, chartHoverStates, chartInk, chartPalette, chartTitle, chartTooltip } from './chartTheme';
+
 const barChart = (names: Array<string> = [], stars: Array<number> = []) => {
+    const labels = { style: { color: chartInk.muted } };
+
     return {
-        responsive: {
-            rules: [
-                {
-                    condition: {
-                        maxWidth: 400
-                    },
-                    chartOptions: {
-                        legend: {
-                            enabled: false
-                        }
-                    }
-                }
-            ]
-        },
-        chart: {
-            type: 'column'
-        },
-        title: {
-            text: 'Most starred'
-        },
+        chart: { ...chartFrame, type: 'column' },
+        colors: chartPalette,
+        title: chartTitle('Most starred'),
+        legend: { enabled: false },
         xAxis: {
             categories: names,
-            crosshair: true
+            lineColor: chartInk.grid,
+            tickLength: 0,
+            labels
         },
         yAxis: {
             min: 0,
-            title: {
-                text: 'Stars'
-            }
+            allowDecimals: false,
+            gridLineColor: chartInk.grid,
+            title: { text: undefined },
+            labels
         },
         tooltip: {
-            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
-            pointFormat:
-                '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
-                '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
-            footerFormat: '</table>',
-            shared: true,
-            useHTML: true
+            ...chartTooltip,
+            pointFormat: '{series.name}: <b>{point.y}</b>'
         },
         plotOptions: {
             column: {
-                pointPadding: 0.2,
-                borderWidth: 0
+                borderRadius: 4,
+                borderWidth: 0,
+                states: chartHoverStates,
+                maxPointWidth: 44,
+                dataLabels: {
+                    enabled: true,
+                    style: { color: chartInk.text, fontWeight: '500', textOutline: 'none' }
+                }
             }
         },
         series: [
             {
-                name: 'Names',
+                name: 'Stars',
                 data: stars
             }
         ]

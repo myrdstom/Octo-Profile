@@ -61,45 +61,33 @@ const ProfileSummary: FC<Props> = ({ history }) => {
 
     const { avatar, name, username, location, repositories, followers, following } = user;
 
+    const stats = [
+        { label: 'Repositories', value: repositories },
+        { label: 'Followers', value: followers },
+        { label: 'Following', value: following }
+    ];
+
     return (
-        <div className="profile__summary">
-            <div className="container">
-                <div className="summary__row">
-                    <div className="gridItem" />
-                    <div className="gridItem">
-                        <div className="avatar-upload">
-                            <div className="avatar-preview">
-                                <img className="profile__avatar" src={avatar} alt="" />
-                            </div>
-                        </div>
-                        <div className="name">{name}</div>
-                        <div className="username">@ {username}</div>
-                        <div className="location">
-                            <span>
-                                <i className="fas fa-map-marker" />
-                            </span>{' '}
-                            &nbsp; &nbsp;
-                            {location}
-                        </div>
-                        <div className="flex__container">
-                            <div className="flex__section">
-                                <span className="flex-element">{repositories}</span>
-                                <span className="flex-item">REPOSITORIES</span>
-                            </div>
-                            <div className="flex__section">
-                                <span className="flex-element">{followers}</span>
-                                <span className="flex-item">FOLLOWERS</span>
-                            </div>
-                            <div className="flex__section">
-                                <span className="flex-element">{following}</span>
-                                <span className="flex-item">FOLLOWING</span>
-                            </div>
-                        </div>
+        <section className="profile-summary">
+            <img className="profile-summary__avatar" src={avatar} alt="" />
+            <div className="profile-summary__identity">
+                <h1 className="profile-summary__name">{name || username}</h1>
+                <div className="profile-summary__username">@{username}</div>
+                {location && (
+                    <div className="profile-summary__location">
+                        <i className="fas fa-map-marker" /> {location}
                     </div>
-                    <div className="gridItem" />
-                </div>
+                )}
             </div>
-        </div>
+            <dl className="profile-summary__stats">
+                {stats.map(({ label, value }) => (
+                    <div key={label} className="stat">
+                        <dt className="stat__label">{label}</dt>
+                        <dd className="stat__value">{value.toLocaleString()}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
     );
 };
 

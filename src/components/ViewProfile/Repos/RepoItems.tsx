@@ -1,83 +1,47 @@
 import React, { FC } from 'react';
 import Octicon, { Repo, RepoForked } from '@primer/octicons-react';
 import langColors from '../../../helpers/langColors';
+import { RepoData } from '../../../helpers/globalInterfaces';
 import './repoItems.css';
 
-export interface repoItemsProps {
-    repositories: repoItems[] | null;
+interface RepoItemsProps {
+    repositories: RepoData[] | null;
 }
 
-export interface repoItems {
-    id: string;
-    description: string;
-    language: string;
-    name: string;
-    size: string;
-    stars: number;
-    forks: number;
-    url: string;
-}
-
-// @ts-ignore
-const RepoItems: FC<repoItemsProps | any> = ({ repositories }) => {
-    return (
-        <div>
-            <div className="repositories">
-                <div className="repos-title"> Popular Repos</div>
-                <div className="repo-cards">
-                    {repositories?.map((repo: repoItems) => (
-                        <div key={repo.id}>
-                            <div className="card-items">
-                                <a href={repo.url} className="repo-link">
-                                    <div className="spacing">
-                                        <div className="section1" />
-                                        <div className="section2">
-                                            <div className="repo-top">
-                                                <div className="repo-top-content">
-                                                    <div className="repo-name">
-                                                        <span className="repo-octicon">
-                                                            <Octicon icon={Repo} />
-                                                        </span>{' '}
-                                                        &nbsp;{repo.name}
-                                                    </div>
-                                                    <div className="repo-description">{repo.description}</div>
-                                                </div>
-                                            </div>
-                                            <div className="repo-lower-section">
-                                                <span className="left-section">
-                                                    <span className="repo-language">
-                                                        <span
-                                                            className="dot"
-                                                            style={{ backgroundColor: langColors[repo.language] }}
-                                                        />
-                                                        &nbsp;&nbsp;
-                                                        {repo.language}
-                                                    </span>{' '}
-                                                    &nbsp;&nbsp;&nbsp;&nbsp;
-                                                    <span className="repo-stars">
-                                                        <i className="fas fa-star" /> {repo.stars}{' '}
-                                                    </span>
-                                                    &nbsp;&nbsp;
-                                                    <span className="repo-forks">
-                                                        <Octicon icon={RepoForked} />
-                                                        &nbsp;&nbsp;{repo.forks}
-                                                    </span>
-                                                </span>
-                                                <span className="right-section">
-                                                    <span className="repo-size">{repo.size} KB</span>
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div className="section3" />
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
+const RepoItems: FC<RepoItemsProps> = ({ repositories }) => (
+    <>
+        <h2 className="section-title">Repositories</h2>
+        <div className="repo-cards">
+            {repositories?.map(repo => (
+                <a key={repo.id} href={repo.html_url} className="repo-card surface-card">
+                    <h3 className="repo-card__name">
+                        <span className="repo-card__icon">
+                            <Octicon icon={Repo} />
+                        </span>
+                        <span>{repo.name}</span>
+                    </h3>
+                    <p className="repo-card__description">{repo.description}</p>
+                    <div className="repo-card__meta">
+                        {repo.language && (
+                            <span>
+                                <span className="dot" style={{ backgroundColor: langColors[repo.language] }} />
+                                {repo.language}
+                            </span>
+                        )}
+                        <span title="Stars">
+                            <i className="fas fa-star" />
+                            <span>{repo.stargazers_count}</span>
+                        </span>
+                        <span title="Forks">
+                            <Octicon icon={RepoForked} />
+                            <span>{repo.forks}</span>
+                        </span>
+                        <span className="repo-card__size">{repo.size} KB</span>
+                    </div>
+                </a>
+            ))}
         </div>
-    );
-};
+    </>
+);
 
 export default RepoItems;

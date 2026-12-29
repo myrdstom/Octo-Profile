@@ -11,7 +11,7 @@ interface Props {
 }
 
 const ReposView: FC<Props> = ({ history }) => {
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(INITIAL_PAGE);
     const [reposPerPage] = useState(6);
     const [currentRepos, setCurrentRepos] = useState([]);
 
@@ -29,44 +29,15 @@ const ReposView: FC<Props> = ({ history }) => {
         setCurrentRepos(repos?.slice(indexOfFirstRepo, indexOfLastRepo) as any);
     }, [repos, currentPage]);
 
-    const paginate = (pageNumber: number) => {
-        setCurrentPage(pageNumber);
-    };
-
-    const nextPage = (pageLast: number) => {
-        if (currentPage !== pageLast) {
-            setCurrentPage(currentPage + 1);
-        }
-    };
-
-    const prevPage = () => {
-        if (currentPage !== INITIAL_PAGE) {
-            setCurrentPage(currentPage - 1);
-        }
-    };
-    const firstPage = (pageOne: number) => {
-        if (currentPage !== INITIAL_PAGE) {
-            setCurrentPage(pageOne);
-        }
-    };
-    const lastPage = (pageLast: number) => {
-        setCurrentPage(pageLast);
-    };
+    const pageCount = Math.ceil((repos?.length ?? 0) / reposPerPage);
 
     return (
-        <div>
+        <section className="repositories">
             <RepoItems repositories={currentRepos} />
-            <Pagination
-                reposPerPage={reposPerPage}
-                totalRepos={repos as any}
-                paginate={paginate}
-                currentPage={currentPage}
-                nextPage={nextPage}
-                previousPage={prevPage}
-                firstPage={firstPage}
-                lastPage={lastPage}
-            />
-        </div>
+            {pageCount > 1 && (
+                <Pagination pageCount={pageCount} currentPage={currentPage} onPageChange={setCurrentPage} />
+            )}
+        </section>
     );
 };
 
