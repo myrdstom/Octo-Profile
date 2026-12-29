@@ -16,7 +16,9 @@
     padding: 24px;
     color: var(--text);
     text-decoration: none;
-    transition: box-shadow 0.2s, transform 0.2s;
+    transition:
+        box-shadow 0.2s,
+        transform 0.2s;
 }
 
 .repo-card:hover {

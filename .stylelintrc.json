@@ -1,9 +1,17 @@
 {
-  "plugins": ["stylelint-prettier"],
+  "plugins": [
+    "stylelint-prettier"
+  ],
   "rules": {
     "prettier/prettier": true,
     "no-empty-source": null,
-    "no-duplicate-selectors": true
+    "no-duplicate-selectors": true,
+    "selector-class-pattern": null,
+    "color-function-notation": null,
+    "alpha-value-notation": null,
+    "media-feature-range-notation": null,
+    "import-notation": null,
+    "property-no-vendor-prefix": null
   },
-  "extends": ["stylelint-config-standard", "stylelint-config-prettier"]
+  "extends": "stylelint-config-standard"
 }
