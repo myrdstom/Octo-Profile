@@ -1,6 +1,8 @@
 import React, { FunctionComponent } from 'react';
 
 import { History } from 'history';
+import { Link } from 'react-router-dom';
+import SiteHeader from '../SiteHeader';
 import ProfileSummary from './profileSummary';
 import Charts from './Charts';
 import ReposView from './Repos';
@@ -29,10 +31,17 @@ interface RepoData {
 }
 
 const ProfileDetailsView: FunctionComponent<Props> = props => (
-    <div>
-        <ProfileSummary {...props} />
-        <Charts {...props} />
-        <ReposView {...props} />
+    <div className="page">
+        <SiteHeader>
+            <Link to="/" className="pill-button">
+                New search
+            </Link>
+        </SiteHeader>
+        <main className="shell">
+            <ProfileSummary {...props} />
+            <Charts {...props} />
+            <ReposView {...props} />
+        </main>
     </div>
 );
 

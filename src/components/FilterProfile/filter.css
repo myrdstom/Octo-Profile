@@ -1,74 +1,68 @@
-@import '../../constants/constants.css';
-
-.filter__account {
-    background-color: var(--background);
-    min-height: 100vh;
-}
-
-.filter__content svg {
-    padding-left: 42%;
-    margin: auto;
-    width: 60%;
-}
-.filter__content {
-    padding-top: 15%;
-}
-#myForm {
-    display: flex;
-    justify-content: center;
-}
-
-#myForm label {
-    font-family: var(--font-family-base);
-    padding-left: 27%;
-    line-height: 5rem;
-    font-size: var(--very-large-font-size);
-    color: #fff;
-}
-
-#myForm input {
-    margin-left: 15%;
-}
-
-#username {
-    background-color: rgb(38, 48, 60);
-    outline: currentColor none 0;
-    border: 0 none;
-    border-radius: 0.25rem;
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 1rem;
-    color: rgb(121, 184, 255);
-    font-family: SF Mono, Fira Code, Fira Mono, Roboto Mono, Lucida Console, Monaco, monospace;
-    font-size: 1.5rem;
-    font-weight: 400;
+.hero {
+    padding-top: clamp(56px, 18vh, 200px);
+    padding-bottom: 64px;
     text-align: center;
 }
 
-@media only screen and (max-width: 800px) {
-    #myForm label {
-        font-family: var(--font-family-base);
-        padding-left: 30%;
-        line-height: 5rem;
-        font-size: var(--large-font-size);
-        color: #fff;
-    }
-
-    #myForm input {
-        margin-left: 4%;
-    }
+.hero__title {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
 }
 
-@media only screen and (max-width: 500px) {
-    #myForm label {
-        padding-left: 18%;
+.hero__accent {
+    background-image: var(--gradient-accent);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+}
+
+.hero__subtitle {
+    max-width: 460px;
+    margin: 24px auto 36px;
+    color: var(--text-muted);
+    font-size: clamp(17px, 2vw, 21px);
+}
+
+.search {
+    display: flex;
+    gap: 8px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 8px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.2s;
+}
+
+.search:focus-within {
+    box-shadow: 0 0 0 3px var(--blue), var(--shadow-lifted);
+}
+
+.search__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 20px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.search__input::placeholder {
+    color: var(--text-muted);
+}
+
+@media only screen and (max-width: 420px) {
+    .search .pill-button {
+        padding: 14px 18px;
     }
-    .filter__content {
-        padding-top: 40%;
-    }
-    #myForm input {
-        margin-left: 5%;
-        max-width: 90%;
+
+    .search__input {
+        padding: 0 12px;
+        font-size: 16px;
     }
 }

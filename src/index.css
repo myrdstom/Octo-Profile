@@ -1,6 +1,87 @@
+@import './constants/constants.css';
+
 /* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+body {
+    background-color: var(--canvas);
+    color: var(--text);
+    font-family: var(--body-font);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-family-base);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* Shared layout */
+.page {
+    min-height: 100vh;
+    background-image: radial-gradient(75% 45rem at -10% 38rem, var(--wash-purple), transparent 70%),
+        radial-gradient(75% 45rem at 110% 32rem, var(--wash-blue), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+.shell {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-title {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+}
+
+.surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+}
+
+.pill-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--button);
+    color: var(--button-text);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.pill-button:hover {
+    background-color: var(--button-hover);
+    box-shadow: 0 8px 20px rgba(124, 77, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }

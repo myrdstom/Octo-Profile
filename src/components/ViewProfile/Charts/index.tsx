@@ -4,6 +4,7 @@ import Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import pieChart from '../../../helpers/pieChart';
 import barChart from '../../../helpers/barChart';
+import getLanguageShares from '../../../helpers/languageShares';
 import { stateProps, Props } from '../../../helpers/globalInterfaces';
 import { SPLICE_REPOS_START_POSITION, SPLICE_REPOS_DELETE_COUNT } from '../../../constants/ViewProfile/charts';
 import './charts.css';
@@ -13,9 +14,6 @@ interface popular {
     stars: number;
 }
 
-interface languageType {
-    [key: string]: number;
-}
 const Charts: FC<Props> = ({ history }) => {
     const [repositoryNames, setRepositoryNames] = useState([]);
     const [repositoryStars, setRepositoryStars] = useState([]);
@@ -30,34 +28,6 @@ const Charts: FC<Props> = ({ history }) => {
         }
         getPopularRepos();
     }, [history, repos]);
-
-    const getLanguages = () => {
-        const userLanguages: Array<string> = [];
-        const languages: languageType = {};
-        if (repos) {
-            repos.forEach(repo => {
-                if (repo.language !== null) {
-                    userLanguages.push(repo.language);
-                }
-            });
-
-            userLanguages.forEach(userLanguage => {
-                if (!languages[userLanguage]) {
-                    languages[userLanguage] = 1;
-                } else {
-                    languages[userLanguage]++;
-                }
-            });
-        }
-
-        const sortedUserLanguages: { name: string; y: number }[] = [];
-
-        Object.entries(languages).forEach(value => {
-            sortedUserLanguages.push({ name: value[0], y: value[1] });
-        });
-
-        return sortedUserLanguages;
-    };
 
     const getPopularRepos = () => {
         const popularRepos: popular[] = [];
@@ -83,23 +53,14 @@ const Charts: FC<Props> = ({ history }) => {
     };
 
     return (
-        <div>
-            <div className="charts">
-                <div className="charts-container">
-                    <div className="card">
-                        <div className="pie-chart">
-                            <HighchartsReact highcharts={Highcharts} options={pieChart(getLanguages() as any)} />
-                        </div>
-                        <div className="pie-chart">
-                            <HighchartsReact
-                                highcharts={Highcharts}
-                                options={barChart(repositoryNames, repositoryStars)}
-                            />
-                        </div>
-                    </div>
-                </div>
+        <section className="charts">
+            <div className="chart-card surface-card">
+                <HighchartsReact highcharts={Highcharts} options={pieChart(getLanguageShares(repos))} />
             </div>
-        </div>
+            <div className="chart-card surface-card">
+                <HighchartsReact highcharts={Highcharts} options={barChart(repositoryNames, repositoryStars)} />
+            </div>
+        </section>
     );
 };
 
