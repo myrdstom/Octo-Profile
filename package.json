@@ -36,6 +36,9 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:coverage": "react-scripts test --watchAll=false --coverage",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
     "eject": "react-scripts eject",
     "lint:css": "stylelint '**/*.css' --fix",
     "lint:ts": "eslint src --fix",
@@ -73,6 +76,24 @@
     "stylelint": "^16.0.0",
     "stylelint-config-standard": "^36.0.0",
     "stylelint-prettier": "^5.0.0"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/*.d.ts",
+      "!src/index.tsx"
+    ],
+    "coverageReporters": [
+      "text-summary"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 98,
+        "branches": 95,
+        "functions": 98,
+        "lines": 98
+      }
+    }
   },
   "browserslist": {
     "production": [
