@@ -23,9 +23,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
-      # The TypeScript lint checks formatting too.
+      - run: npm run format:check
       - run: npm run lint:check-ts
       - run: npm run lint:check-css
       - run: npx tsc --noEmit
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run build

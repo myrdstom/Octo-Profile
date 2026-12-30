@@ -48,6 +48,14 @@ test('pages through the repositories', () => {
     expect(getByText('2')).toHaveAttribute('aria-current', 'page');
     expect(getByText('Page 2 of 2')).toBeInTheDocument();
     expect(getByLabelText('Next page')).toBeDisabled();
+
+    fireEvent.click(getByText('1'));
+    expect(getByText('repo-1')).toBeInTheDocument();
+});
+
+test('shows a gap when there are many pages', () => {
+    const { getByText } = renderRepos(Array.from({ length: 50 }, (_, index) => buildRepo(index + 1)));
+    expect(getByText('…')).toBeInTheDocument();
 });
 
 test('hides pagination when everything fits on one page', () => {
