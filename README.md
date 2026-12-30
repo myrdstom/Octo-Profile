@@ -15,6 +15,9 @@ This application is hosted on [Netlify](https://trusting-snyder-8aafe8.netlify.a
 - in the root folder run `npm install`
 - start the application with the `npm run start` command
 
+# Releasing
+Pull requests collect in `develop`. To publish them, open **Actions > Release** on GitHub, choose **Run workflow** and keep the branch set to `develop`. Pick patch for fixes, minor for new features, or major for big or breaking changes; the first release is `v1.0.0`. It runs the checks, moves `main` up to `develop` and lists what went out. Netlify should publish `main`.
+
 # Demo Video
 
 A brief [video](https://www.loom.com/share/064a7a2dfa15404aaa691a45e1b90b13) showing a user utilizing the application
