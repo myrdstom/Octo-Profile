@@ -31,3 +31,19 @@ test('switches the theme and remembers the choice', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(getPreferredTheme()).toBe('light');
 });
+
+test('still works when the browser blocks storage', () => {
+    const blocked = () => {
+        throw new Error('Blocked');
+    };
+    const read = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    const write = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    const { getByLabelText } = render(<ThemeToggle />);
+    fireEvent.click(getByLabelText('Switch to dark mode'));
+
+    expect(write).toHaveBeenCalled();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(getPreferredTheme()).toBe('light');
+    read.mockRestore();
+    write.mockRestore();
+});

@@ -12,3 +12,10 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Newer majors need TypeScript 5, which react-scripts 5 does not support.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # The lint plugins and react-scripts 5 only support ESLint 8.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
