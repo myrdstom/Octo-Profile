@@ -8,6 +8,7 @@
     "no-duplicate-selectors": true,
     "selector-class-pattern": null,
     "color-function-notation": null,
+    "color-function-alias-notation": null,
     "alpha-value-notation": null,
     "media-feature-range-notation": null,
     "import-notation": null,

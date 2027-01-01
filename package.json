@@ -53,7 +53,7 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/history": "^4.7.11",
     "@types/jest": "^27.5.2",
-    "@types/node": "^26.6.12",
+    "@types/node": "^24.19.5",
     "@types/react": "^17.0.80",
     "@types/react-dom": "^17.0.25",
     "@types/react-redux": "^7.1.35",
@@ -73,8 +73,8 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "stylelint": "^16.0.0",
-    "stylelint-config-standard": "^36.0.0",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0",
     "stylelint-prettier": "^5.0.0"
   },
   "jest": {
