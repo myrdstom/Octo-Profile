@@ -1,4 +1,4 @@
-import { combineReducers } from 'redux';
+import { combineReducers } from '@reduxjs/toolkit';
 import profileReducer from './profileReducer';
 import reposReducer from './reposReducer';
 

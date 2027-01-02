@@ -1,0 +1,4 @@
+# These take the place of the build settings on Netlify's website.
+[build]
+  command = "npm run build"
+  publish = "build"

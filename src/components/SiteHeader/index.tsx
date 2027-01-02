@@ -1,9 +1,9 @@
-import React, { FC } from 'react';
+import { PropsWithChildren } from 'react';
 import { MarkGithubIcon } from '@primer/octicons-react';
 import ThemeToggle from './ThemeToggle';
 import './siteHeader.css';
 
-const SiteHeader: FC = ({ children }) => (
+const SiteHeader = ({ children }: PropsWithChildren) => (
     <header className="site-header shell">
         <div className="brand">
             <span className="brand__mark">

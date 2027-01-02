@@ -1,5 +1,4 @@
-/* eslint-env jest */
-import React from 'react';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/react';
 import ThemeToggle from '../components/SiteHeader/ThemeToggle';
 import { applyTheme, getPreferredTheme } from '../helpers/theme';
@@ -36,8 +35,8 @@ test('still works when the browser blocks storage', () => {
     const blocked = () => {
         throw new Error('Blocked');
     };
-    const read = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
-    const write = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
     const { getByLabelText } = render(<ThemeToggle />);
     fireEvent.click(getByLabelText('Switch to dark mode'));
 

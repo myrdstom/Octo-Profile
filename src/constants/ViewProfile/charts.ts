@@ -1,3 +1,1 @@
-export const SPLICE_REPOS_START_POSITION = 0;
-
-export const SPLICE_REPOS_DELETE_COUNT = 5;
+export const POPULAR_REPOS_COUNT = 5;

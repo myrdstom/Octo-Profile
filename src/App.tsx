@@ -1,7 +1,6 @@
-import React from 'react';
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { Provider } from 'react-redux';
-import SnackbarProvider from 'react-simple-snackbar';
+import { SnackbarProvider } from 'notistack';
 import store from './redux/store/combineStore';
 import FilterProfile from './components/FilterProfile';
 import ViewProfile from './components/ViewProfile';
@@ -9,14 +8,13 @@ import ViewProfile from './components/ViewProfile';
 function App() {
     return (
         <Provider store={store}>
-            <SnackbarProvider>
-                <Router>
-                    <Switch>
-                        <Route exact path="/" component={FilterProfile} />
-
-                        <Route exact path="/profile" component={ViewProfile} />
-                    </Switch>
-                </Router>
+            <SnackbarProvider anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path="/" element={<FilterProfile />} />
+                        <Route path="/profile" element={<ViewProfile />} />
+                    </Routes>
+                </BrowserRouter>
             </SnackbarProvider>
         </Provider>
     );

@@ -1,16 +1,18 @@
-import React, { FunctionComponent, useEffect, useRef, useState, ChangeEvent, FormEvent } from 'react';
+import { useEffect, useRef, useState, ChangeEvent, SubmitEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useSnackbar } from 'react-simple-snackbar';
+import { useNavigate } from 'react-router';
+import { useSnackbar } from 'notistack';
 import { closeOptions } from '../../helpers/snackbar.styles';
 import { setRepos, setProfile } from '../../redux/actions/types';
-import { stateProps, Props, Profile } from '../../helpers/globalInterfaces';
+import { stateProps, Profile } from '../../helpers/globalInterfaces';
 import { DEFAULT_USERNAME } from '../../constants/FilterProfile';
 import SiteHeader from '../SiteHeader';
 import './filter.css';
 
-const FilterProfile: FunctionComponent<Props> = ({ history }) => {
+const FilterProfile = () => {
+    const navigate = useNavigate();
     const [username, setUsername] = useState('');
-    const [notify] = useSnackbar(closeOptions);
+    const { enqueueSnackbar } = useSnackbar();
 
     const dispatch = useDispatch();
     const didMountRef = useRef(false);
@@ -25,17 +27,17 @@ const FilterProfile: FunctionComponent<Props> = ({ history }) => {
                 !repos.loading &&
                 profile?.profile?.login.toLowerCase() === username.toLowerCase()
             ) {
-                history.push('/profile');
+                navigate('/profile');
             }
         } else didMountRef.current = true;
-    }, [history, repos.loading, profile, username]);
+    }, [navigate, repos.loading, profile, username]);
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => setUsername(e.target.value.trim());
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = (e: SubmitEvent) => {
         e.preventDefault();
         if (username === DEFAULT_USERNAME) {
-            notify('Please enter a GitHub username');
+            enqueueSnackbar('Please enter a GitHub username', closeOptions);
             return;
         }
         dispatch(setProfile(username));

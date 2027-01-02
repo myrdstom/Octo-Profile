@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { applyTheme, getActiveTheme, saveTheme } from '../../helpers/theme';
 
 const ThemeToggle = () => {

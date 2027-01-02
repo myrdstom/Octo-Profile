@@ -1,4 +1,4 @@
-/* eslint-env jest */
+import { expect, test } from 'vitest';
 import getPageItems, { ELLIPSIS } from '../helpers/pageItems';
 
 test('lists every page when there are only a few', () => {
