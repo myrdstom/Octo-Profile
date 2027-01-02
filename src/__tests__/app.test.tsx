@@ -1,17 +1,15 @@
-/* eslint-env jest */
-import React from 'react';
+import { type Mock, beforeEach, expect, test, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import axios from 'axios';
 import App from '../App';
 
-jest.mock('axios', () => ({ __esModule: true, default: { get: jest.fn() } }));
-jest.mock('highcharts', () => ({}));
-jest.mock('highcharts-react-official', () => ({
-    __esModule: true,
+vi.mock('axios', () => ({ default: { get: vi.fn() } }));
+vi.mock('highcharts', () => ({ default: {} }));
+vi.mock('highcharts-react-official', () => ({
     default: ({ options }: any) => <div data-testid="chart">{JSON.stringify(options.series[0].data)}</div>
 }));
 
-const get = axios.get as jest.Mock;
+const get = axios.get as Mock;
 
 const profile = {
     login: 'octocat',
@@ -42,7 +40,7 @@ const search = (username: string) => {
 };
 
 // The app and its store live as long as this file, so the tests follow one visit.
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => vi.clearAllMocks());
 
 test('a profile opened without a search goes back to the search page', () => {
     window.history.pushState({}, '', '/profile');
@@ -60,7 +58,7 @@ test('a search loads the account from GitHub and shows its profile, charts and r
 
     expect(await screen.findByRole('heading', { level: 1, name: 'The Octocat' })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/profile');
-    expect(get).toHaveBeenCalledWith(expect.stringContaining('/Octocat?client_id='));
+    expect(get).toHaveBeenCalledWith(expect.stringMatching(/\/Octocat$/));
     expect(get).toHaveBeenCalledWith(expect.stringContaining('/Octocat/repos?per_page=50'));
 
     expect(screen.getByText('@octocat')).toBeInTheDocument();
@@ -77,8 +75,15 @@ test('a search loads the account from GitHub and shows its profile, charts and r
     expect(screen.getByLabelText('GitHub username')).toBeInTheDocument();
 });
 
+test('an empty search asks for a username', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByText('View profile'));
+
+    expect(await screen.findByText('Please enter a GitHub username')).toBeInTheDocument();
+});
+
 test('a search that fails stays on the search page', async () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     get.mockRejectedValue(new Error('Not Found'));
     render(<App />);
     search('nobody-here');

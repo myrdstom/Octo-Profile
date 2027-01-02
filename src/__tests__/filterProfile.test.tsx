@@ -1,20 +1,19 @@
-/* eslint-env jest */
-import React from 'react';
+import { type Mock, beforeEach, expect, test, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/react';
 import { useDispatch, useSelector } from 'react-redux';
 import FilterProfile from '../components/FilterProfile';
 import { setProfile, setRepos } from '../redux/actions/types';
 
-const mockNotify = jest.fn();
+const { navigate, notify } = vi.hoisted(() => ({ navigate: vi.fn(), notify: vi.fn() }));
 
-jest.mock('react-redux', () => ({ useDispatch: jest.fn(), useSelector: jest.fn() }));
-jest.mock('react-simple-snackbar', () => ({ useSnackbar: () => [mockNotify] }));
+vi.mock('react-redux', () => ({ useDispatch: vi.fn(), useSelector: vi.fn() }));
+vi.mock('react-router', () => ({ useNavigate: () => navigate }));
+vi.mock('notistack', () => ({ useSnackbar: () => ({ enqueueSnackbar: notify }) }));
 
-const dispatch = jest.fn();
-const history = { push: jest.fn() } as any;
+const dispatch = vi.fn();
 
 const renderSearch = () => {
-    const view = render(<FilterProfile history={history} />);
+    const view = render(<FilterProfile />);
     return {
         input: view.getByLabelText('GitHub username') as HTMLInputElement,
         button: view.getByText('View profile')
@@ -22,9 +21,9 @@ const renderSearch = () => {
 };
 
 beforeEach(() => {
-    jest.clearAllMocks();
-    (useDispatch as jest.Mock).mockReturnValue(dispatch);
-    (useSelector as jest.Mock).mockImplementation(selector =>
+    vi.clearAllMocks();
+    (useDispatch as unknown as Mock).mockReturnValue(dispatch);
+    (useSelector as unknown as Mock).mockImplementation(selector =>
         selector({ profile: { profile: null, loading: false }, repos: { repos: null, loading: false } })
     );
 });
@@ -43,5 +42,5 @@ test('asks for a username instead of searching when the field is empty', () => {
     fireEvent.click(button);
 
     expect(dispatch).not.toHaveBeenCalled();
-    expect(mockNotify).toHaveBeenCalledWith('Please enter a GitHub username');
+    expect(notify).toHaveBeenCalledWith('Please enter a GitHub username', expect.anything());
 });

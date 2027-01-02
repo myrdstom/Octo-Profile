@@ -1,35 +1,27 @@
-import React, { FC, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { History } from 'history';
+import { useNavigate } from 'react-router';
 import RepoItems from './RepoItems';
 import Pagination from './Pagination';
 import { stateProps } from '../../../helpers/globalInterfaces';
 import INITIAL_PAGE from '../../../constants/ViewProfile/repos';
 
-interface Props {
-    history: History;
-}
+const REPOS_PER_PAGE = 6;
 
-const ReposView: FC<Props> = ({ history }) => {
+const ReposView = () => {
+    const navigate = useNavigate();
     const [currentPage, setCurrentPage] = useState(INITIAL_PAGE);
-    const [reposPerPage] = useState(6);
-    const [currentRepos, setCurrentRepos] = useState([]);
-
     const { repos, loading } = useSelector((state: stateProps) => state.repos);
 
     useEffect(() => {
         if (repos === null && !loading) {
-            history.push('/');
+            navigate('/');
         }
-    }, [history, repos, loading]);
+    }, [navigate, repos, loading]);
 
-    useEffect(() => {
-        const indexOfLastRepo = currentPage * reposPerPage;
-        const indexOfFirstRepo = indexOfLastRepo - reposPerPage;
-        setCurrentRepos(repos?.slice(indexOfFirstRepo, indexOfLastRepo) as any);
-    }, [repos, currentPage]);
-
-    const pageCount = Math.ceil((repos?.length ?? 0) / reposPerPage);
+    const firstRepo = (currentPage - INITIAL_PAGE) * REPOS_PER_PAGE;
+    const currentRepos = repos?.slice(firstRepo, firstRepo + REPOS_PER_PAGE) ?? [];
+    const pageCount = Math.ceil((repos?.length ?? 0) / REPOS_PER_PAGE);
 
     return (
         <section className="repositories">

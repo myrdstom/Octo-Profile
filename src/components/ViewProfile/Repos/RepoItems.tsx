@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { RepoIcon, RepoForkedIcon } from '@primer/octicons-react';
 import langColors from '../../../helpers/langColors';
 import { RepoData } from '../../../helpers/globalInterfaces';

@@ -8,10 +8,8 @@ A restyled look at your GitHub profile. It shows your top repositories and  a vi
 This application is hosted on [Netlify](https://trusting-snyder-8aafe8.netlify.app/)
 
 # Setup
-- Go to the [Github developer website](`https://github.com/settings/applications/new`)
-- Obtain a `client Id` and `client secret`
-- `cp .env.example  .env` 
 - clone the Github repo from `https://github.com/myrdstom/Octo-Profile.git`
+- `cp .env.example .env`
 - in the root folder run `npm install`
 - start the application with the `npm run start` command
 

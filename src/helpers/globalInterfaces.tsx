@@ -1,12 +1,6 @@
-import { History } from 'history';
-
-export interface Props {
-    history: History;
-}
-
 export interface stateProps {
     repos: {
-        repos: RepoData[] | [];
+        repos: RepoData[] | null;
         loading: boolean;
     };
 }

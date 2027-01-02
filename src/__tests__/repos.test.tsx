@@ -1,12 +1,12 @@
-/* eslint-env jest */
-import React from 'react';
+import { type Mock, beforeEach, expect, test, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/react';
 import { useSelector } from 'react-redux';
 import ReposView from '../components/ViewProfile/Repos';
 
-jest.mock('react-redux', () => ({ useSelector: jest.fn() }));
+const { navigate } = vi.hoisted(() => ({ navigate: vi.fn() }));
 
-const history = { push: jest.fn() } as any;
+vi.mock('react-router', () => ({ useNavigate: () => navigate }));
+vi.mock('react-redux', () => ({ useSelector: vi.fn() }));
 
 const buildRepo = (id: number) => ({
     id,
@@ -21,13 +21,13 @@ const buildRepo = (id: number) => ({
 });
 
 const renderRepos = (repos: object[] | null) => {
-    (useSelector as jest.Mock).mockImplementation(selector => selector({ repos: { repos, loading: false } }));
-    return render(<ReposView history={history} />);
+    (useSelector as unknown as Mock).mockImplementation(selector => selector({ repos: { repos, loading: false } }));
+    return render(<ReposView />);
 };
 
 const sevenRepos = [1, 2, 3, 4, 5, 6, 7].map(buildRepo);
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => vi.clearAllMocks());
 
 test('shows the star count and links to the GitHub page', () => {
     const { getByText } = renderRepos([buildRepo(1)]);
@@ -65,5 +65,5 @@ test('hides pagination when everything fits on one page', () => {
 
 test('returns to the search page when no repositories have been loaded', () => {
     renderRepos(null);
-    expect(history.push).toHaveBeenCalledWith('/');
+    expect(navigate).toHaveBeenCalledWith('/');
 });

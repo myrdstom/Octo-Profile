@@ -1,6 +1,6 @@
-import React, { FC, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { Props } from '../../../helpers/globalInterfaces';
+import { useNavigate } from 'react-router';
 import './profileSummary.css';
 
 interface stateProps {
@@ -14,57 +14,44 @@ interface stateProps {
             followers: number;
             following: number;
             login: string;
-        };
+        } | null;
         loading: boolean;
     };
     repos: {
-        repos: [
-            {
-                language: string;
-                name: string;
-                stargazers_count: number;
-            }
-        ];
+        repos:
+            | [
+                  {
+                      language: string;
+                      name: string;
+                      stargazers_count: number;
+                  }
+              ]
+            | null;
         loading: boolean;
     };
 }
-const ProfileSummary: FC<Props> = ({ history }) => {
-    const [user, setUser] = useState({
-        avatar: '',
-        name: '',
-        username: '',
-        location: '',
-        repositories: 0,
-        followers: 0,
-        following: 0
-    });
 
-    const { profile, repos } = useSelector((state: stateProps) => state);
+const ProfileSummary = () => {
+    const navigate = useNavigate();
+    const { profile } = useSelector((state: stateProps) => state.profile);
+    const { repos, loading } = useSelector((state: stateProps) => state.repos);
 
     useEffect(() => {
-        if (repos.repos === null && !repos.loading) {
-            history.push('/');
-        } else {
-            const { avatar_url, name, login, location, public_repos, followers, following } = profile.profile;
-
-            setUser({
-                avatar: avatar_url,
-                name,
-                username: login,
-                location,
-                repositories: public_repos,
-                followers,
-                following
-            });
+        if (repos === null && !loading) {
+            navigate('/');
         }
-    }, [history, repos.repos, repos.loading, profile.profile]);
+    }, [navigate, repos, loading]);
 
-    const { avatar, name, username, location, repositories, followers, following } = user;
+    if (!profile) {
+        return null;
+    }
+
+    const { avatar_url: avatar, name, login: username, location } = profile;
 
     const stats = [
-        { label: 'Repositories', value: repositories },
-        { label: 'Followers', value: followers },
-        { label: 'Following', value: following }
+        { label: 'Repositories', value: profile.public_repos },
+        { label: 'Followers', value: profile.followers },
+        { label: 'Following', value: profile.following }
     ];
 
     return (

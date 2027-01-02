@@ -1,4 +1,4 @@
-/* eslint-env jest */
+import { expect, test } from 'vitest';
 import barChart from '../helpers/barChart';
 import pieChart from '../helpers/pieChart';
 import getLanguageShares from '../helpers/languageShares';

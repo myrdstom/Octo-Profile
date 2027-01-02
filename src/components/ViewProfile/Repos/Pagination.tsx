@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import INITIAL_PAGE from '../../../constants/ViewProfile/repos';
 import getPageItems, { ELLIPSIS } from '../../../helpers/pageItems';
 import './pagination.css';
