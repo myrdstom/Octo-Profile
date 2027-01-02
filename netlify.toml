@@ -2,3 +2,22 @@
 [build]
   command = "npm run build"
   publish = "build"
+
+# Limits what the browser may load, and stops other sites embedding this one.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = """
+      default-src 'self'; \
+      script-src 'self'; \
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com https://stackpath.bootstrapcdn.com; \
+      font-src 'self' https://fonts.gstatic.com https://use.fontawesome.com https://stackpath.bootstrapcdn.com; \
+      img-src 'self' data: https://avatars.githubusercontent.com; \
+      connect-src 'self' https://api.github.com; \
+      object-src 'none'; \
+      base-uri 'self'; \
+      form-action 'self'; \
+      frame-ancestors 'none'"""
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
